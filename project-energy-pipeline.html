@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energy Consumption ML Pipeline, Tran Minh Nhat</title>
-<meta name="description" content="Python, Apache Spark, MongoDB: Energy Consumption ML Pipeline.">
+<meta name="description" content="Python, Spark, MongoDB, scikit-learn, MLflow: Energy Consumption ML Pipeline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nhattran1206.github.io/project-energy-pipeline.html">
 <meta property="og:title" content="Energy Consumption ML Pipeline, Tran Minh Nhat">
-<meta property="og:description" content="Python, Apache Spark, MongoDB: Energy Consumption ML Pipeline.">
+<meta property="og:description" content="Python, Spark, MongoDB, scikit-learn, MLflow: Energy Consumption ML Pipeline.">
 <meta property="og:image" content="https://nhattran1206.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -30,21 +30,37 @@
 <main class="narrow">
   <article class="write">
     <a class="back" href="projects.html">← Projects</a>
-    <p class="label">Python · Apache Spark · MongoDB</p>
+    <p class="label">Python · Spark · MongoDB · scikit-learn · MLflow</p>
     <h1>Energy Consumption ML Pipeline</h1>
     <img class="cover" src="art-energy.svg" alt="Illustration of an energy curve under four connected pipeline stages" width="800" height="500">
-<p class="lead">An end-to-end pipeline on Databricks for analyzing energy consumption at large scale.</p>
-    <h2>The goal</h2>
-    <p>Bring energy consumption data out of a database, prepare it with distributed processing, and train models whose runs can be compared later.</p>
+<p class="lead">Can past data predict how much electricity and gas a street will use next year?</p>
+    <h2>The data</h2>
+    <p>Three years of Dutch energy data (2018 to 2020) from three network operators: Stedin, Coteq and Westland Infra. In total, <strong>268,277</strong> electricity records and <strong>285,494</strong> gas records.</p>
+    <p>I built this individually as a university project at RMIT.</p>
     <h2>How it works</h2>
     <div class="table"><table><thead><tr><th>Stage</th><th>Tool</th><th>What happens</th></tr></thead><tbody>
-      <tr><td>Ingest</td><td>MongoDB Spark Connector</td><td>Data moves from MongoDB into Databricks</td></tr>
-      <tr><td>Prepare</td><td>Apache Spark</td><td>Data is cleaned, transformed and validated</td></tr>
-      <tr><td>Train</td><td>Spark MLlib</td><td>Machine learning models are trained</td></tr>
-      <tr><td>Track</td><td>MLflow</td><td>Training runs are recorded</td></tr>
+      <tr><td>Store</td><td>MongoDB, PyMongo</td><td>18 CSV files are loaded into electricity and gas collections</td></tr>
+      <tr><td>Ingest</td><td>MongoDB Spark Connector</td><td>Spark reads both collections into Databricks</td></tr>
+      <tr><td>Clean</td><td>pandas</td><td>Types are fixed, and empty or low-value columns are removed</td></tr>
+      <tr><td>Train</td><td>scikit-learn</td><td>Random Forest and Gradient Boosting, three settings each</td></tr>
+      <tr><td>Track</td><td>MLflow</td><td>All 12 runs are logged and compared</td></tr>
     </tbody></table></div>
-    <h2>My part</h2>
-    <p>This was an individual project, so I built every stage, from the database connection to model tracking.</p>
+    <h2>Two decisions that mattered</h2>
+    <ul>
+      <li><strong>Separate models.</strong> Electricity is measured in kWh and gas in cubic meters, and each has its own usage pattern, so I trained one model for each.</li>
+      <li><strong>Testing on a future year.</strong> I trained on 2018 and 2019 and tested on 2020, which is closer to real forecasting than a random split.</li>
+    </ul>
+    <h2>What I found</h2>
+    <p>Share of variation explained (R²) by the best run of each model on 2020 data:</p>
+    <div class="bars">
+      <h3>Electricity</h3>
+      <div class="bar best"><span>Random Forest</span><i style="--v:77%"></i><b>0.77</b></div>
+      <div class="bar"><span>Gradient Boosting</span><i style="--v:62%"></i><b>0.62</b></div>
+      <h3>Gas</h3>
+      <div class="bar best"><span>Random Forest</span><i style="--v:66%"></i><b>0.66</b></div>
+      <div class="bar"><span>Gradient Boosting</span><i style="--v:61%"></i><b>0.61</b></div>
+    </div>
+    <p>I chose Random Forest for both because it had the highest R² and the lowest RMSE. For each, one Gradient Boosting run had a slightly lower average error (MAE), but its higher RMSE means larger mistakes on some predictions.</p>
     <a class="button" href="project-hotel-bookings.html">Next project</a>
   </article>
 </main>
