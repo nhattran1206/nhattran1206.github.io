@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Booking Data Analysis, Tran Minh Nhat</title>
+<meta name="description" content="Python, 119,000 records, Classification: Hotel Booking Data Analysis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nhattran1206.github.io/project-hotel-bookings.html">
+<meta property="og:title" content="Hotel Booking Data Analysis, Tran Minh Nhat">
+<meta property="og:description" content="Python, 119,000 records, Classification: Hotel Booking Data Analysis.">
+<meta property="og:image" content="https://nhattran1206.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="nav-name" href="index.html">Nhat Tran</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="stories.html">Stories</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <article class="write">
+    <a class="back" href="projects.html">← Projects</a>
+    <p class="label">Python · 119,000 records · Classification</p>
+    <h1>Hotel Booking Data Analysis</h1>
+    <img class="cover" src="art-hotel.svg" alt="Illustration of a booking calendar with some days canceled" width="800" height="500">
+<p class="lead">Which hotel bookings are likely to be canceled, and what do they have in common?</p>
+    <h2>The question</h2>
+    <p>A canceled booking can leave a room empty at short notice. I wanted to see what is linked to cancellations and whether a model could flag them in advance.</p>
+    <h2>What I did</h2>
+    <ul>
+      <li><strong>Cleaned the data.</strong> Standardized 119,000 records using logical business rules.</li>
+      <li><strong>Explored it.</strong> Compared booking details to find what separates canceled bookings from the rest.</li>
+      <li><strong>Built models.</strong> Trained classifiers to predict cancellations and compared them with public benchmark results.</li>
+      <li><strong>Explained it.</strong> Presented the findings in plain terms to a non-technical audience.</li>
+    </ul>
+    <h2>What I found</h2>
+    <p>Three booking details stood out as key drivers:</p>
+    <div class="table"><table><thead><tr><th>Driver</th><th>What it describes</th></tr></thead><tbody>
+      <tr><td>Lead time</td><td>How far ahead the booking was made</td></tr>
+      <tr><td>Deposit type</td><td>Whether and how the guest paid a deposit</td></tr>
+      <tr><td>Market segment</td><td>The kind of customer or channel behind the booking</td></tr>
+    </tbody></table></div>
+    <p>The models classified cancellations with <strong>86% accuracy</strong>.</p>
+    <a class="button" href="project-energy-pipeline.html">Next project</a>
+  </article>
+</main>
+
+<footer class="wide foot"><p>© Tran Minh Nhat</p></footer>
+
+</body>
+</html>

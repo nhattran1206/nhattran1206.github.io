@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Consumption ML Pipeline, Tran Minh Nhat</title>
+<meta name="description" content="Python, Apache Spark, MongoDB: Energy Consumption ML Pipeline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nhattran1206.github.io/project-energy-pipeline.html">
+<meta property="og:title" content="Energy Consumption ML Pipeline, Tran Minh Nhat">
+<meta property="og:description" content="Python, Apache Spark, MongoDB: Energy Consumption ML Pipeline.">
+<meta property="og:image" content="https://nhattran1206.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="nav-name" href="index.html">Nhat Tran</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="stories.html">Stories</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <article class="write">
+    <a class="back" href="projects.html">← Projects</a>
+    <p class="label">Python · Apache Spark · MongoDB</p>
+    <h1>Energy Consumption ML Pipeline</h1>
+    <img class="cover" src="art-energy.svg" alt="Illustration of an energy curve under four connected pipeline stages" width="800" height="500">
+<p class="lead">An end-to-end pipeline on Databricks for analyzing energy consumption at large scale.</p>
+    <h2>The goal</h2>
+    <p>Bring energy consumption data out of a database, prepare it with distributed processing, and train models whose runs can be compared later.</p>
+    <h2>How it works</h2>
+    <div class="table"><table><thead><tr><th>Stage</th><th>Tool</th><th>What happens</th></tr></thead><tbody>
+      <tr><td>Ingest</td><td>MongoDB Spark Connector</td><td>Data moves from MongoDB into Databricks</td></tr>
+      <tr><td>Prepare</td><td>Apache Spark</td><td>Data is cleaned, transformed and validated</td></tr>
+      <tr><td>Train</td><td>Spark MLlib</td><td>Machine learning models are trained</td></tr>
+      <tr><td>Track</td><td>MLflow</td><td>Training runs are recorded</td></tr>
+    </tbody></table></div>
+    <h2>My part</h2>
+    <p>This was an individual project, so I built every stage, from the database connection to model tracking.</p>
+    <a class="button" href="project-hotel-bookings.html">Next project</a>
+  </article>
+</main>
+
+<footer class="wide foot"><p>© Tran Minh Nhat</p></footer>
+
+</body>
+</html>
