@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects, Tran Minh Nhat</title>
+<meta name="description" content="Data projects by Tran Minh Nhat: hotel booking cancellations and an energy consumption pipeline.">
+<meta property="og:title" content="Projects, Tran Minh Nhat">
+<meta property="og:description" content="Data projects by Tran Minh Nhat: hotel booking cancellations and an energy consumption pipeline.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..650&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Tran Minh Nhat</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a></nav>
+</div></header>
+<main>
+
+<div class="wrap head"><h1>Projects</h1><p class="lead">Two individual projects: one about explaining and predicting behavior, one about moving data at scale.</p></div>
+<section style="padding-block:44px 72px"><div class="wrap">
+  <article class="proj" id="hotel" style="margin-top:0">
+    <div><h2>Which hotel bookings will be canceled?</h2><p class="tools">Python</p></div>
+    <div>
+      <p class="big">Cancellations leave rooms empty at short notice. I analyzed 119,000 booking records to see what is linked to them and whether they can be predicted.</p>
+      <ul style="margin-top:20px">
+        <li>Cleaned and standardized the records using logical business rules.</li>
+        <li>Identified key drivers, including lead time, deposit type and market segment.</li>
+        <li>Built models that classify cancellations with 86% accuracy, and compared them with public benchmark results.</li>
+        <li>Presented the findings in plain terms to a non-technical audience.</li>
+      </ul>
+    </div>
+  </article>
+  <article class="proj" id="energy">
+    <div><h2>Energy consumption pipeline on Databricks</h2><p class="tools">Python, Apache Spark, MongoDB</p></div>
+    <div>
+      <p class="big">An end-to-end pipeline for analyzing energy consumption at a scale that suits distributed processing.</p><ul class="flow" aria-label="Pipeline stages, in order"><li>MongoDB</li><li>Spark cleaning</li><li>MLlib training</li><li>MLflow tracking</li></ul>
+      <ul style="margin-top:22px">
+        <li>Brought data from MongoDB into Databricks with the MongoDB Spark Connector.</li>
+        <li>Cleaned, transformed and validated it with Spark.</li>
+        <li>Trained models with Spark MLlib and tracked the runs in MLflow.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I am based in Ho Chi Minh City. Email is the quickest way to reach me.</p>
+  <p><a class="mail" href="mailto:minhnhattrangb@gmail.com">minhnhattrangb@gmail.com</a></p>
+  <div class="acts">
+    <button class="btn main" id="copy-email" type="button">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/nhattran1206" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/nhattran1206" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
