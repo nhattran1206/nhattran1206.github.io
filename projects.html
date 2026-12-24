@@ -21,16 +21,16 @@
 <header class="nav">
   <a class="nav-name" href="index.html">Nhat Tran</a>
   <nav class="nav-links" aria-label="Main">
+    <a href="stories.html">Case studies</a>
     <a href="projects.html" aria-current="page">Projects</a>
     <a href="resume.html">Resume</a>
-    <a href="stories.html">Stories</a>
   </nav>
 </header>
 
 <main class="wide">
   <header class="page-head">
-    <div><p class="label">Individual projects</p><h1>Raw records in. <span>Working models out.</span></h1></div>
-    <p>Projects where I practice the full path, from cleaning and exploring data to training and tracking models.</p>
+    <div><p class="label">Individual projects</p><h1>Business questions in. <span>Clear answers out.</span></h1></div>
+    <p>Projects where I follow data the whole way: connecting systems, applying business rules, testing and explaining the result.</p>
   </header>
   <div class="filters" role="group" aria-label="Filter by category">
     <button type="button" data-type="" aria-pressed="true">All projects<span></span></button>
@@ -43,28 +43,32 @@
   </div>
   <ul class="cards" id="project-list">
     <li class="card" style="--n:0" data-type="analysis">
-      <a href="project-hotel-bookings.html">
+      <div class="card-box"><a class="card-main" href="project-hotel-bookings.html">
         <div class="card-art"><img src="art-hotel.svg" alt="" width="800" height="500"></div>
         <div class="card-text">
           <p class="label">Data analysis</p>
           <h2>Hotel Booking Data Analysis</h2>
-          <p class="card-sum">Finding what drives cancellations in <b>119,000</b> booking records, then predicting them with <b>86%</b> accuracy.</p>
-          <ul class="tags"><li>Python</li></ul>
-          <div class="card-foot"><span>119,000 records · Classification</span><span class="card-go">Explore</span></div>
+          <p class="card-sum">Turning <b>119,390</b> bookings and seven business questions into a model that predicts cancellations with <b>86%</b> accuracy.</p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul>
+          <div class="card-foot"><span>119,390 bookings · Classification</span><span class="card-go">Explore</span></div>
         </div>
       </a>
+        <p class="card-links"><a class="out" href="https://colab.research.google.com/drive/1oeEgdkRAiumWYo8LbTJqjiWw976-x97c?usp=sharing" target="_blank" rel="noopener">Colab notebook</a></p>
+      </div>
     </li>
     <li class="card" style="--n:1" data-type="pipeline">
-      <a href="project-energy-pipeline.html">
+      <div class="card-box"><a class="card-main" href="project-energy-pipeline.html">
         <div class="card-art"><img src="art-energy.svg" alt="" width="800" height="500"></div>
         <div class="card-text">
           <p class="label">Data pipeline</p>
           <h2>Energy Consumption ML Pipeline</h2>
-          <p class="card-sum">Predicting electricity and gas use from <b>553,771</b> records, with <b>12</b> model runs compared in MLflow.</p>
+          <p class="card-sum">Connecting MongoDB, Databricks and MLflow to predict energy use from <b>553,771</b> records.</p>
           <ul class="tags"><li>Python</li><li>Spark</li><li>MongoDB</li><li>scikit-learn</li><li>MLflow</li></ul>
           <div class="card-foot"><span>Databricks · Regression</span><span class="card-go">Explore</span></div>
         </div>
       </a>
+        <p class="card-links"><a class="out" href="https://github.com/nhattran1206/End-to-End_Energy_Usage_Prediction_System_Using_Databricks_MongoDB" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
     </li>
   </ul>
   <p class="empty" id="no-projects" hidden>No projects match. Try another word or choose All projects.</p>

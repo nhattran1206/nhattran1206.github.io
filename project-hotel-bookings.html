@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Booking Data Analysis, Tran Minh Nhat</title>
-<meta name="description" content="Python, 119,000 records, Classification: Hotel Booking Data Analysis.">
+<meta name="description" content="Python, 119,390 bookings, Classification: Hotel Booking Data Analysis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nhattran1206.github.io/project-hotel-bookings.html">
 <meta property="og:title" content="Hotel Booking Data Analysis, Tran Minh Nhat">
-<meta property="og:description" content="Python, 119,000 records, Classification: Hotel Booking Data Analysis.">
+<meta property="og:description" content="Python, 119,390 bookings, Classification: Hotel Booking Data Analysis.">
 <meta property="og:image" content="https://nhattran1206.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -21,36 +21,54 @@
 <header class="nav">
   <a class="nav-name" href="index.html">Nhat Tran</a>
   <nav class="nav-links" aria-label="Main">
+    <a href="stories.html">Case studies</a>
     <a href="projects.html" aria-current="page">Projects</a>
     <a href="resume.html">Resume</a>
-    <a href="stories.html">Stories</a>
   </nav>
 </header>
 
 <main class="narrow">
   <article class="write">
     <a class="back" href="projects.html">← Projects</a>
-    <p class="label">Python · 119,000 records · Classification</p>
+    <p class="label">Python · 119,390 bookings · Classification</p>
     <h1>Hotel Booking Data Analysis</h1>
     <img class="cover" src="art-hotel.svg" alt="Illustration of a booking calendar with some days canceled" width="800" height="500">
-<p class="lead">Which hotel bookings are likely to be canceled, and what do they have in common?</p>
-    <h2>The question</h2>
-    <p>A canceled booking can leave a room empty at short notice. I wanted to see what is linked to cancellations and whether a model could flag them in advance.</p>
-    <h2>What I did</h2>
-    <ul>
-      <li><strong>Cleaned the data.</strong> Standardized 119,000 records using logical business rules.</li>
-      <li><strong>Explored it.</strong> Compared booking details to find what separates canceled bookings from the rest.</li>
-      <li><strong>Built models.</strong> Trained classifiers to predict cancellations and compared them with public benchmark results.</li>
-      <li><strong>Explained it.</strong> Presented the findings in plain terms to a non-technical audience.</li>
-    </ul>
-    <h2>What I found</h2>
-    <p>Three booking details stood out as key drivers:</p>
-    <div class="table"><table><thead><tr><th>Driver</th><th>What it describes</th></tr></thead><tbody>
-      <tr><td>Lead time</td><td>How far ahead the booking was made</td></tr>
-      <tr><td>Deposit type</td><td>Whether and how the guest paid a deposit</td></tr>
-      <tr><td>Market segment</td><td>The kind of customer or channel behind the booking</td></tr>
+<p class="lead">More than one in three bookings in this data was canceled. Which ones, and could a hotel see it coming?</p>
+    <h2>The questions</h2>
+    <p>I started with seven business questions, not with a model: where guests come from, what they pay per night, how prices move, which months are busiest, how long guests stay, how many bookings are canceled, and when.</p>
+    <p>The data covers <strong>119,390 bookings</strong> with 32 details each, from one city hotel and one resort hotel between 2015 and 2017.</p>
+    <h2>Rules for clean data</h2>
+    <div class="table"><table><thead><tr><th>Problem</th><th>Rule</th><th>Why</th></tr></thead><tbody>
+      <tr><td>“Company” was 94% empty</td><td>Remove the column</td><td>Too little left to learn from</td></tr>
+      <tr><td>Some agent, children and country values were missing</td><td>Fill with the average or most common value</td><td>Keeps the rest of the booking usable</td></tr>
+      <tr><td>180 bookings had no guests</td><td>Remove them</td><td>A real booking needs at least one person</td></tr>
     </tbody></table></div>
-    <p>The models classified cancellations with <strong>86% accuracy</strong>.</p>
+    <h2>What the data showed</h2>
+    <p>Share of bookings canceled:</p>
+    <div class="bars">
+      <div class="bar best"><span>City hotel</span><i style="--v:42%"></i><b>42%</b></div>
+      <div class="bar"><span>Resort hotel</span><i style="--v:28%"></i><b>28%</b></div>
+      <div class="bar"><span>Both together</span><i style="--v:37%"></i><b>37%</b></div>
+    </div>
+    <ul>
+      <li><strong>Timing differs by hotel.</strong> The city hotel’s rate stays near 40% all year. The resort’s peaks in summer and is lowest in November and January.</li>
+      <li><strong>Lead time matters most.</strong> Among the numeric details, how far ahead a guest books has the strongest link to cancellation, followed by special requests and parking needs.</li>
+    </ul>
+    <h2>The decision that mattered most</h2>
+    <p>Some details would have made the model look better than it is. Reservation status and assigned room, for example, are only known later, so they give the answer away. I removed them, along with others that change after the booking is made. That way, the score reflects what a hotel would really know at the time.</p>
+    <h2>The result</h2>
+    <p>Accuracy on 35,763 bookings the models had not seen:</p>
+    <div class="bars">
+      <div class="bar best"><span>Random Forest</span><i style="--v:86%"></i><b>86%</b></div>
+      <div class="bar"><span>Decision Tree</span><i style="--v:82%"></i><b>82%</b></div>
+      <div class="bar"><span>Nearest Neighbors</span><i style="--v:78%"></i><b>78%</b></div>
+      <div class="bar"><span>Logistic Regression</span><i style="--v:76%"></i><b>76%</b></div>
+    </div>
+    <p>For comparison, always guessing “not canceled” would be right 63% of the time.</p>
+    <h2>In plain terms</h2>
+    <p>The best model caught about <strong>three in four</strong> cancellations, and when it raised a flag it was right <strong>86%</strong> of the time. That’s enough to help staff decide which bookings to check first, but not to cancel or overbook automatically.</p>
+    <h2>See more</h2>
+    <div class="more-links"><a class="button solid out" href="https://colab.research.google.com/drive/1oeEgdkRAiumWYo8LbTJqjiWw976-x97c?usp=sharing" target="_blank" rel="noopener">Open the Colab notebook</a></div>
     <a class="button" href="project-energy-pipeline.html">Next project</a>
   </article>
 </main>
